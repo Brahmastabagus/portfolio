@@ -3,11 +3,11 @@ export const siteConfig = {
   shortName: "Bagus",
   title: "Brahmasta Bagus Aryandra — Frontend Developer",
   description:
-    "Portfolio of Brahmasta Bagus Aryandra, a Frontend Developer specializing in React.js, TypeScript, Next.js, Redux Toolkit, and performance optimization. Building scalable, accessible, and high-performance digital products.",
+    "Portfolio of Brahmasta Bagus Aryandra, a Frontend Developer specializing in React.js, TypeScript, Redux Toolkit, and performance optimization. Building scalable, accessible, and high-performance digital products.",
   url: process.env.NEXT_PUBLIC_SITE_URL
     ? (process.env.NEXT_PUBLIC_SITE_URL.startsWith("http")
-        ? process.env.NEXT_PUBLIC_SITE_URL
-        : `https://${process.env.NEXT_PUBLIC_SITE_URL}`)
+      ? process.env.NEXT_PUBLIC_SITE_URL
+      : `https://${process.env.NEXT_PUBLIC_SITE_URL}`)
     : process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "https://brahmasta-bagus.vercel.app",
@@ -33,7 +33,7 @@ export const siteConfig = {
     "Frontend Developer",
     "Frontend Engineer",
     "React Developer",
-    "Next.js Developer",
+    // "Next.js Developer",
     "TypeScript Developer",
     "Web Developer Indonesia",
     "Software Engineer Frontend",
@@ -50,7 +50,7 @@ export const siteConfig = {
     "SSE",
     "Material UI",
     "Vite",
-    "Framer Motion",
+    // "Framer Motion",
     "Web Accessibility",
 
     // Companies & Education

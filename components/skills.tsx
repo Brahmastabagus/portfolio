@@ -27,7 +27,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "ui-systems",
     title: "UI systems",
-    skills: ["Material UI", "Tailwind CSS", "Reactstrap", "RSuiteJS", "HeadlessUI", "Bootstrap"],
+    skills: ["Material UI", "Tailwind CSS", "Reactstrap", "RSuiteJS", "Bootstrap"],
   },
   {
     id: "backend",
