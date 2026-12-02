@@ -1,0 +1,50 @@
+name: Build Next.js
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      # Mengambil source code dari repository
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Menyiapkan Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Menginstal dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # Membuat production build
+      - name: Build Next.js
+        run: npm run build
+
+      # Menyiapkan file deployment
+      - name: Prepare artifact
+        run: |
+          if [ -d public ]; then
+            cp -r public .next/standalone/
+          fi
+          cp -r .next/static .next/standalone/.next/
+          tar --exclude='.env*' -czf nextjs-build.tar.gz -C .next/standalone .
+
+      # Menyimpan hasil build ke GitHub
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextjs-build
+          path: nextjs-build.tar.gz
+          retention-days: 7
